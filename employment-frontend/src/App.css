@@ -1,0 +1,248 @@
+.app-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.page-header {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  color: #475569;
+  margin: 0;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  line-height: 1.2;
+  color: #0f172a;
+}
+
+.highlight {
+  color: #2563eb;
+}
+
+.card {
+  background: white;
+  border-radius: 18px;
+  box-shadow:
+    0 20px 45px rgba(15, 23, 42, 0.1),
+    0 4px 10px rgba(15, 23, 42, 0.05);
+  padding: 1.5rem;
+}
+
+.filters-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  align-items: flex-end;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  text-align: left;
+}
+
+.filter-field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.filter-field select {
+  border-radius: 12px;
+  border: 1px solid #cbd5f5;
+  padding: 0.65rem 0.75rem;
+  font-size: 1rem;
+}
+
+.checkbox-field {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.checkbox-field input {
+  transform: scale(1.2);
+}
+
+.multi-select {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  position: relative;
+}
+
+.multi-select__trigger {
+  border-radius: 12px;
+  border: 1px solid #cbd5f5;
+  padding: 0.65rem 0.75rem;
+  font-size: 1rem;
+  text-align: left;
+  background-color: #ffffff;
+  cursor: pointer;
+}
+
+.multi-select__panel {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  left: 0;
+  width: 100%;
+  border: 1px solid #cbd5f5;
+  border-radius: 12px;
+  padding: 0.75rem;
+  background: #f8fafc;
+  max-height: 260px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+  box-shadow: 0 8px 16px rgba(15, 23, 42, 0.1);
+  z-index: 10;
+}
+
+.multi-select__option {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.95rem;
+}
+
+.multi-select__option input {
+  transform: scale(1.05);
+}
+
+.muted {
+  color: #94a3b8;
+}
+
+.search-btn {
+  align-self: stretch;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #2563eb, #5b21b6);
+  color: white;
+  font-weight: 600;
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.3);
+}
+
+.search-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.status-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.25rem;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+.status-banner--error {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.status-banner__retry {
+  border: none;
+  background: rgba(185, 28, 28, 0.15);
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.results-card {
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.employment-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.employment-table th,
+.employment-table td {
+  padding: 0.85rem;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.employment-table thead th {
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: #64748b;
+}
+
+.state-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.state-cell__name {
+  font-weight: 600;
+}
+
+.state-cell__code {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.empty-state {
+  text-align: center;
+  color: #475569;
+}
+
+.empty-state h3 {
+  margin-bottom: 0.35rem;
+}
+
+@media (max-width: 768px) {
+  .page-header h1 {
+    font-size: 1.85rem;
+  }
+
+  .filters-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 1rem;
+  }
+}
