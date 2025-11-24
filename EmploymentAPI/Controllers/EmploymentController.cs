@@ -56,7 +56,6 @@ namespace EmploymentAPI.Controllers
     [HttpGet("quarters")]
     public ActionResult<List<string>> GetQuarters()
     {
-      // Return the hardcoded list of available quarters
       return Ok(AvailableQuarters);
     }
 
@@ -79,12 +78,10 @@ namespace EmploymentAPI.Controllers
         // Validate that a quarter was provided
         if (string.IsNullOrWhiteSpace(request?.Quarter))
         {
-          // Default to the most recent quarter if not provided
           request ??= new EmploymentRequest();
           request.Quarter = "2023-Q4";
         }
 
-        // Validate that the quarter is in the available list
         if (!AvailableQuarters.Contains(request.Quarter))
         {
           return BadRequest(new { error = "Invalid quarter. Must be between 2020-Q1 and 2023-Q4" });
@@ -96,7 +93,6 @@ namespace EmploymentAPI.Controllers
             request.Quarter,
             request.IncludeSexBreakdown);
 
-        // Return the employment data sorted by state name
         return Ok(employmentData.OrderBy(e => e.StateName).ToList());
       }
       catch (Exception ex)
@@ -113,7 +109,6 @@ namespace EmploymentAPI.Controllers
     [HttpGet("default-quarter")]
     public ActionResult<string> GetDefaultQuarter()
     {
-      // Return the first quarter in the list (most recent)
       return Ok(AvailableQuarters.First());
     }
   }

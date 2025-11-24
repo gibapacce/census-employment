@@ -53,22 +53,15 @@ namespace EmploymentAPI.Models.Services
         try
         {
           // Build the query string with required parameters
-          // get=Emp: request the employment count
-          // for=state:{stateCode}: filter by state
-          // time={quarter}: filter by quarter
-          // sex={sex}: filter by sex category
           string queryString = $"?get=Emp&for=state:{stateCode}&time={quarter}&sex={sex}";
           string url = $"{BaseUrl}{queryString}";
 
-          // Make the HTTP GET request
           var response = await _httpClient.GetAsync(url);
           response.EnsureSuccessStatusCode();
 
-          // Read the response content as a string
           string content = await response.Content.ReadAsStringAsync();
 
           // Parse the JSON response
-          // Census API returns data as: [["Emp", "state", "time"], ["123456", "01", "2023-Q4"], ...]
           using JsonDocument doc = JsonDocument.Parse(content);
           JsonElement root = doc.RootElement;
 
@@ -82,7 +75,6 @@ namespace EmploymentAPI.Models.Services
             if (dataRow.GetArrayLength() > 0)
             {
               string? empValue = dataRow[0].GetString();
-              // Try to parse as long; return null if parsing fails
               if (!string.IsNullOrWhiteSpace(empValue) && long.TryParse(empValue, out long emp))
               {
                 _cache.Set(cacheKey, emp, CacheOptions);
@@ -100,7 +92,6 @@ namespace EmploymentAPI.Models.Services
       }
       catch (Exception ex)
       {
-        // Log or handle the error - for now, silently return null
         Console.WriteLine($"Error fetching data for state {stateCode}, quarter {quarter}: {ex.Message}");
         return null;
       }
