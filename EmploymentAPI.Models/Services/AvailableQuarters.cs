@@ -9,13 +9,13 @@ namespace EmploymentAPI.Models.Services
 {
   /// <summary>
   /// Service to dynamically discover available quarters from the Census Bureau API
-  /// Rather than hardcoding quarters, this queries the API to find what data is actually available
   /// </summary>
   public class QuartersDiscoveryService
   {
     private const string BaseUrl = "https://api.census.gov/data/timeseries/qwi/sa";
     private const string CacheKey = "available_quarters";
     private readonly HttpClient _httpClient;
+    // Data cached to avoid get data every API request
     private readonly IMemoryCache _cache;
     private readonly MemoryCacheEntryOptions _cacheOptions = new()
     {
@@ -50,10 +50,10 @@ namespace EmploymentAPI.Models.Services
     {
       try
       {
-        // Start from current year and go back several years
+        // Start from current year and go back 5 years
         var discoveredQuarters = new List<string>();
         int currentYear = DateTime.Now.Year;
-        int startYear = currentYear - 5; // Look back 5 years
+        int startYear = currentYear - 5;
 
         // Test each quarter going backwards
         for (int year = currentYear; year >= startYear; year--)
@@ -61,14 +61,14 @@ namespace EmploymentAPI.Models.Services
           for (int quarter = 4; quarter >= 1; quarter--)
           {
             string quarterStr = $"{year}-Q{quarter}";
-            if (await QuarterHasDataAsync(quarterStr, "01")) // Use Alabama as test state
+            if (await QuarterHasDataAsync(quarterStr, "01"))
             {
               discoveredQuarters.Add(quarterStr);
             }
           }
         }
 
-        // If no quarters found, return empty list (API might be down)
+        // If no quarters found, return empty list
         if (discoveredQuarters.Count == 0)
         {
           Console.WriteLine("Warning: No quarters discovered from Census API");
@@ -103,7 +103,6 @@ namespace EmploymentAPI.Models.Services
         using JsonDocument doc = JsonDocument.Parse(content);
         JsonElement root = doc.RootElement;
 
-        // Check if we have data (at least header + 1 data row)
         return root.GetArrayLength() >= 2;
       }
       catch
