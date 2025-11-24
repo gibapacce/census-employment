@@ -189,7 +189,7 @@ Force refresh cached quarters (admin/manual update).
        │ HTTP (JSON)
        ↓
 ┌──────────────────────────────┐
-│  EmploymentController         │
+│  EmploymentController        │
 │  - GET /states               │
 │  - GET /quarters             │
 │  - POST /search              │
