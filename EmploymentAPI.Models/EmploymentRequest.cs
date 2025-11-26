@@ -10,7 +10,6 @@
 
     public string Quarter { get; set; } = string.Empty;
 
-    // Whether to include male/female breakdown
     public bool IncludeSexBreakdown { get; set; }
   }
 }

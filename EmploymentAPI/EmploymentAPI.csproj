@@ -12,7 +12,14 @@
   </ItemGroup>
 
   <ItemGroup>
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+      <_Parameter1>EmploymentAPI.Tests</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\EmploymentAPI.Models\EmploymentAPI.Models.csproj" />
+    <InternalsVisibleTo Include="EmploymentAPI.Tests" />
   </ItemGroup>
 
 </Project>

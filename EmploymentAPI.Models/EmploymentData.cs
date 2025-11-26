@@ -9,10 +9,8 @@
 
     public string StateName { get; set; } = string.Empty;
 
-    // Quarter in format "YYYY-Q#"
     public string Quarter { get; set; } = string.Empty;
 
-    // Total employment count
     public long Total { get; set; }
 
     public long? Male { get; set; }

@@ -18,10 +18,12 @@ builder.Services.AddCors(options =>
 });
 
 // HTTP Client and custom services
-builder.Services.AddHttpClient();
+builder.Services.AddHttpClient<CensusApiService>();
+builder.Services.AddHttpClient<QuartersDiscoveryService>();
 builder.Services.AddMemoryCache();
 builder.Services.AddSingleton<StateService>();
 builder.Services.AddScoped<CensusApiService>();
+builder.Services.AddScoped<QuartersDiscoveryService>();
 
 // Swagger/OpenAPI
 builder.Services.AddEndpointsApiExplorer();

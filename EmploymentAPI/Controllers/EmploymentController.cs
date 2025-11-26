@@ -14,19 +14,16 @@ namespace EmploymentAPI.Controllers
   {
     private readonly StateService _stateService;
     private readonly CensusApiService _censusApiService;
+    private readonly QuartersDiscoveryService _quartersDiscoveryService;
 
-    private static readonly List<string> AvailableQuarters = new()
-        {
-            "2023-Q4", "2023-Q3", "2023-Q2", "2023-Q1",
-            "2022-Q4", "2022-Q3", "2022-Q2", "2022-Q1",
-            "2021-Q4", "2021-Q3", "2021-Q2", "2021-Q1",
-            "2020-Q4", "2020-Q3", "2020-Q2", "2020-Q1"
-        };
-
-    public EmploymentController(StateService stateService, CensusApiService censusApiService)
+    public EmploymentController(
+        StateService stateService,
+        CensusApiService censusApiService,
+        QuartersDiscoveryService quartersDiscoveryService)
     {
       _stateService = stateService;
       _censusApiService = censusApiService;
+      _quartersDiscoveryService = quartersDiscoveryService;
     }
 
     /// <summary>
@@ -50,14 +47,21 @@ namespace EmploymentAPI.Controllers
 
     /// <summary>
     /// GET /api/employment/quarters
-    /// Returns list of all available quarters in descending order (most recent first)
-    /// Used for populating the quarter dropdown in the frontend
+    /// Returns list of all available quarters discovered from Census API in descending order (most recent first)
+    /// Cached for 24 hours to avoid excessive API calls during discovery
     /// </summary>
     [HttpGet("quarters")]
-    public ActionResult<List<string>> GetQuarters()
+    public async Task<ActionResult<List<string>>> GetQuarters()
     {
-      // Return the hardcoded list of available quarters
-      return Ok(AvailableQuarters);
+      try
+      {
+        var quarters = await _quartersDiscoveryService.GetAvailableQuartersAsync();
+        return Ok(quarters);
+      }
+      catch (Exception ex)
+      {
+        return StatusCode(500, new { error = "Failed to fetch quarters", details = ex.Message });
+      }
     }
 
     /// <summary>
@@ -79,15 +83,16 @@ namespace EmploymentAPI.Controllers
         // Validate that a quarter was provided
         if (string.IsNullOrWhiteSpace(request?.Quarter))
         {
-          // Default to the most recent quarter if not provided
+          var availableQuarters = await _quartersDiscoveryService.GetAvailableQuartersAsync();
           request ??= new EmploymentRequest();
-          request.Quarter = "2023-Q4";
+          request.Quarter = availableQuarters.FirstOrDefault() ?? "2023-Q4";
         }
 
-        // Validate that the quarter is in the available list
-        if (!AvailableQuarters.Contains(request.Quarter))
+        // Validate that the quarter exists in available quarters
+        var validQuarters = await _quartersDiscoveryService.GetAvailableQuartersAsync();
+        if (!validQuarters.Contains(request.Quarter))
         {
-          return BadRequest(new { error = "Invalid quarter. Must be between 2020-Q1 and 2023-Q4" });
+          return BadRequest(new { error = $"Invalid quarter '{request.Quarter}'. Available quarters: {string.Join(", ", validQuarters)}" });
         }
 
         // Fetch employment data from Census API
@@ -96,7 +101,6 @@ namespace EmploymentAPI.Controllers
             request.Quarter,
             request.IncludeSexBreakdown);
 
-        // Return the employment data sorted by state name
         return Ok(employmentData.OrderBy(e => e.StateName).ToList());
       }
       catch (Exception ex)
@@ -111,10 +115,37 @@ namespace EmploymentAPI.Controllers
     /// Used by frontend to set the initial dropdown value
     /// </summary>
     [HttpGet("default-quarter")]
-    public ActionResult<string> GetDefaultQuarter()
+    public async Task<ActionResult<string>> GetDefaultQuarter()
     {
-      // Return the first quarter in the list (most recent)
-      return Ok(AvailableQuarters.First());
+      try
+      {
+        var quarters = await _quartersDiscoveryService.GetAvailableQuartersAsync();
+        var defaultQuarter = quarters.FirstOrDefault() ?? "2023-Q4";
+        return Ok(defaultQuarter);
+      }
+      catch (Exception ex)
+      {
+        return StatusCode(500, new { error = "Failed to fetch default quarter", details = ex.Message });
+      }
+    }
+
+    /// <summary>
+    /// POST /api/employment/refresh-quarters
+    /// Force refresh the cached quarters list (admin use)
+    /// Useful when new data becomes available in the Census API
+    /// </summary>
+    [HttpPost("refresh-quarters")]
+    public async Task<ActionResult<List<string>>> RefreshQuarters()
+    {
+      try
+      {
+        var quarters = await _quartersDiscoveryService.RefreshQuartersAsync();
+        return Ok(new { message = "Quarters refreshed", quarters });
+      }
+      catch (Exception ex)
+      {
+        return StatusCode(500, new { error = "Failed to refresh quarters", details = ex.Message });
+      }
     }
   }
 }

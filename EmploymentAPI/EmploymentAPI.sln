@@ -1,11 +1,13 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36705.20 d17.14
+VisualStudioVersion = 17.14.36705.20
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EmploymentAPI", "EmploymentAPI.csproj", "{40CB7302-BB19-4FED-92DA-9D5113C822E8}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EmploymentAPI.Models", "..\EmploymentAPI.Models\EmploymentAPI.Models.csproj", "{967E0CDC-2189-4450-9607-D7FEAA05C350}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EmploymentAPI.Tests", "..\EmploymentAPI.Tests\EmploymentAPI.Tests.csproj", "{3DC2D6FA-1158-4DF7-8314-F5C4298F3559}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -21,6 +23,10 @@ Global
 		{967E0CDC-2189-4450-9607-D7FEAA05C350}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{967E0CDC-2189-4450-9607-D7FEAA05C350}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{967E0CDC-2189-4450-9607-D7FEAA05C350}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3DC2D6FA-1158-4DF7-8314-F5C4298F3559}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3DC2D6FA-1158-4DF7-8314-F5C4298F3559}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3DC2D6FA-1158-4DF7-8314-F5C4298F3559}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3DC2D6FA-1158-4DF7-8314-F5C4298F3559}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
